@@ -48,8 +48,8 @@ pagina_topo([
 ?>
 <section class="hero" aria-labelledby="ip-label">
     <a class="marca" href="/" aria-label="VerMeuIP, página inicial">
-        <img class="logo logo-claro" src="/assets/marca/logo.webp" width="336" height="233" alt="VerMeuIP">
-        <img class="logo logo-escuro" src="/assets/marca/logo-escuro.webp" width="336" height="233" alt="VerMeuIP">
+        <img class="logo logo-claro" src="/assets/marca/logo.webp" width="336" height="233" alt="VerMeuIP" loading="lazy" decoding="async">
+        <img class="logo logo-escuro" src="/assets/marca/logo-escuro.webp" width="336" height="233" alt="VerMeuIP" loading="lazy" decoding="async">
     </a>
 
     <h1 class="rotulo" id="ip-label">Qual é o meu IP? <span>Seu endereço <?= $ctx['ipv6'] ? 'IPv6' : 'IPv4' ?></span></h1>

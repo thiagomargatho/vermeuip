@@ -168,10 +168,13 @@ $escuro = marinhoParaBranco($completo);
 salvar($escuro, "$saida/logo-escuro.png");
 
 // 3b) versoes WebP para a pagina: 336 px = 2x a largura exibida (168 px), bem mais leves que os PNG
+//     -p.webp: 144 px = 2x os 72 px do topo das paginas de ferramenta
 foreach (['logo' => $completo, 'logo-escuro' => $escuro] as $nome => $img) {
-    $menor = redimensionar($img, 336);
-    imagewebp($menor, "$saida/$nome.webp", 82);
-    printf("%-22s %4dx%-4d %6.1f KB\n", "$nome.webp", imagesx($menor), imagesy($menor), filesize("$saida/$nome.webp") / 1024);
+    foreach (['' => 336, '-p' => 144] as $sufixo => $largura) {
+        $menor = redimensionar($img, $largura);
+        imagewebp($menor, "$saida/$nome$sufixo.webp", 82);
+        printf("%-22s %4dx%-4d %6.1f KB\n", "$nome$sufixo.webp", imagesx($menor), imagesy($menor), filesize("$saida/$nome$sufixo.webp") / 1024);
+    }
 }
 
 // 4) favicons a partir do simbolo

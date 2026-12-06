@@ -36,6 +36,13 @@ function v(string $arquivo): string
     return '/' . $arquivo . '?v=' . (@filemtime(dirname(__DIR__) . '/' . $arquivo) ?: 1);
 }
 
+/** Conteudo do app.css para ir dentro de <style> (o arquivo nao tem "</style>"). */
+function css_embutido(): string
+{
+    static $css = null;
+    return $css ??= (string) @file_get_contents(dirname(__DIR__) . '/assets/app.css');
+}
+
 /** @return array{ip:string,ipv6:bool,engine:string} */
 function pagina_contexto(): array
 {
@@ -95,14 +102,18 @@ function pagina_topo(array $m): void
     // aplica o tema salvo antes de pintar a pagina (evita piscar claro->escuro)
     try { var t = localStorage.getItem('tema'); if (t === 'light' || t === 'dark') document.documentElement.setAttribute('data-theme', t); } catch (e) {}
 </script>
-<link rel="stylesheet" href="<?= v('assets/app.css') ?>">
+<?php /* CSS embutido: o servidor e HTTP/1.1 e longe do Brasil; um arquivo a menos antes de pintar a pagina */ ?>
+<style><?= css_embutido() ?></style>
 <script type="text/javascript">
-    // no ambiente local (testes) o Clarity nao carrega, para nao misturar com as visitas reais
+    // no ambiente local (testes) o Clarity nao carrega, para nao misturar com as visitas reais.
+    // So carrega depois da pagina pronta, para nao disputar a conexao com o conteudo.
     if (!/^(localhost|127\.0\.0\.1|\[::1\])$/.test(location.hostname))
-    (function(c,l,a,r,i,t,y){
+    (function(c,l,a,r,i){
         c[a]=c[a]||function(){(c[a].q=c[a].q||[]).push(arguments)};
-        t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
-        y=l.getElementsByTagName(r)[0];y.parentNode.insertBefore(t,y);
+        c.addEventListener('load', function () {
+            var t=l.createElement(r);t.async=1;t.src="https://www.clarity.ms/tag/"+i;
+            l.head.appendChild(t);
+        });
     })(window, document, "clarity", "script", "z23oq7eebz");
 </script>
 </head>
@@ -110,8 +121,8 @@ function pagina_topo(array $m): void
 <header class="topo<?= !empty($m['logo_no_topo']) ? ' topo-pagina' : '' ?>">
 <?php if (!empty($m['logo_no_topo'])): ?>
     <a class="marca" href="/" aria-label="VerMeuIP, página inicial">
-        <img class="logo logo-claro" src="/assets/marca/logo.webp" width="336" height="233" alt="VerMeuIP">
-        <img class="logo logo-escuro" src="/assets/marca/logo-escuro.webp" width="336" height="233" alt="VerMeuIP">
+        <img class="logo logo-claro" src="/assets/marca/logo-p.webp" width="144" height="100" alt="VerMeuIP" loading="lazy" decoding="async">
+        <img class="logo logo-escuro" src="/assets/marca/logo-escuro-p.webp" width="144" height="100" alt="VerMeuIP" loading="lazy" decoding="async">
     </a>
 <?php endif; ?>
     <button class="tema" id="tema" type="button" aria-label="Alternar entre tema claro e escuro">

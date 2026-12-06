@@ -1,4 +1,11 @@
-import CloudflareSpeedTest from './vendor/cloudflare-speedtest.js';
+// Motor da Cloudflare (57 KB): baixado so quando a pessoa passa o mouse ou clica em testar.
+var motor = null;
+function carregarMotor() {
+  return motor || (motor = import('./vendor/cloudflare-speedtest.js').then(function (m) { return m.default; }, function () {
+    motor = null;
+    throw new Error('Não foi possível carregar o teste. Verifique a conexão e tente novamente.');
+  }));
+}
 
 /*
  * window.vermeuip.speed.run(onProgress) -> Promise<{download_mbps, upload_mbps, latencia_ms, jitter_ms}>
@@ -29,7 +36,8 @@ var MEDICOES = [
   { type: 'latency', numPackets: 2 }
 ];
 
-function runCloudflare(onProgress) {
+async function runCloudflare(onProgress) {
+  var CloudflareSpeedTest = await carregarMotor();
   return new Promise(function (resolve, reject) {
     var engine = new CloudflareSpeedTest({ autoStart: false, measurements: MEDICOES });
     var snapshot = function (r) {
@@ -57,7 +65,8 @@ function runCloudflare(onProgress) {
  * So latencia: 20 requisicoes pequenas ao servidor Cloudflare mais proximo.
  * -> Promise<{latencia_ms, jitter_ms, min_ms, max_ms, amostras}>
  */
-function runPing() {
+async function runPing() {
+  var CloudflareSpeedTest = await carregarMotor();
   return new Promise(function (resolve, reject) {
     var engine = new CloudflareSpeedTest({ autoStart: false, measurements: [{ type: 'latency', numPackets: 20 }] });
     engine.onFinish = function (r) {
@@ -161,6 +170,11 @@ window.vermeuip.speed = { run: function (onProgress) {
     saida.replaceChildren(wrap, nota);
   }
 
+  var adiantar = function () { carregarMotor().catch(function () {}); };
+  if (botao && painel.getAttribute('data-engine') !== 'librespeed') {
+    botao.addEventListener('pointerenter', adiantar, { once: true });
+    botao.addEventListener('focus', adiantar, { once: true });
+  }
   if (botao) botao.addEventListener('click', async function () {
     botao.disabled = true;
     botao.textContent = 'Medindo…';
@@ -186,6 +200,10 @@ window.vermeuip.speed = { run: function (onProgress) {
     return ['bad', 'Alto: jogos online e chamadas tendem a ter atraso perceptível.'];
   }
 
+  if (botaoPing) {
+    botaoPing.addEventListener('pointerenter', adiantar, { once: true });
+    botaoPing.addEventListener('focus', adiantar, { once: true });
+  }
   if (botaoPing) botaoPing.addEventListener('click', async function () {
     botaoPing.disabled = true;
     botaoPing.textContent = 'Medindo…';
