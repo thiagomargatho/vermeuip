@@ -124,9 +124,11 @@ th{color:var(--muted);font-weight:500;font-size:var(--fs-xs);text-transform:uppe
 td.copiavel:hover{background:var(--surface)}
 .aviso{position:fixed;left:50%;bottom:var(--sp-5);transform:translateX(-50%);background:var(--text);color:var(--background);padding:var(--sp-3) var(--sp-5);border-radius:var(--r-pill);font-size:var(--fs-md);box-shadow:var(--sh-toast);max-width:90vw;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;z-index:50}
 [hidden]{display:none!important}
+.invisivel{visibility:hidden}
 
 @media (max-width:520px){
   .topo{padding:var(--sp-3) var(--sp-4)}
+  #local{min-height:3em} /* cidade + provedor ocupam 2 linhas no celular; reserva para nao empurrar a pagina */
   .hero{padding-bottom:var(--sp-7)}
   .btn-speed{width:100%}
   .metrics{grid-template-columns:1fr 1fr}

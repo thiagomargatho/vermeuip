@@ -28,7 +28,7 @@ pagina_topo([
             <input name="wan" placeholder="IP WAN do roteador, ex.: 100.72.10.5" aria-label="IP WAN do roteador" inputmode="decimal" autocapitalize="none" spellcheck="false" data-clarity-mask="true">
             <button class="btn" type="submit">Verificar</button>
         </form>
-        <div class="out" id="out-cgnat" aria-live="polite"></div>
+        <div class="out" id="out-cgnat" data-reserva="300" aria-live="polite"></div>
     </section>
 
     <section class="texto">

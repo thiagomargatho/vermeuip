@@ -26,7 +26,7 @@ pagina_topo([
             <input name="ip" placeholder="8.8.8.8" aria-label="Endereço IP" autocapitalize="none" spellcheck="false">
             <button class="btn" type="submit">Localizar</button>
         </form>
-        <div class="out" id="out-ip" aria-live="polite"></div>
+        <div class="out" id="out-ip" data-reserva="260" aria-live="polite"></div>
     </section>
 
     <section class="texto">

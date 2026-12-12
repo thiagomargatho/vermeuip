@@ -179,6 +179,8 @@ window.vermeuip.speed = { run: function (onProgress) {
     botao.disabled = true;
     botao.textContent = 'Medindo…';
     mostrar({}, true);
+    // a nota final ocupa ate 2 linhas a mais que "Medindo…": reserva ja no clique
+    window.vermeuip.reservar(saida, saida.offsetHeight + 24);
     try {
       var final = await window.vermeuip.speed.run(function (d) { mostrar(d, true); });
       mostrar(final, false);
@@ -207,6 +209,7 @@ window.vermeuip.speed = { run: function (onProgress) {
   if (botaoPing) botaoPing.addEventListener('click', async function () {
     botaoPing.disabled = true;
     botaoPing.textContent = 'Medindo…';
+    window.vermeuip.reservar(saidaPing);
     saidaPing.replaceChildren();
     try {
       var d = await runPing();

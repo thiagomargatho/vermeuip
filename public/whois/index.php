@@ -26,7 +26,7 @@ pagina_topo([
             <input name="dominio" placeholder="exemplo.com.br" aria-label="Domínio" autocapitalize="none" spellcheck="false">
             <button class="btn" type="submit">Consultar</button>
         </form>
-        <div class="out" id="out-whois" aria-live="polite"></div>
+        <div class="out" id="out-whois" data-reserva="340" aria-live="polite"></div>
     </section>
 
     <section class="texto">

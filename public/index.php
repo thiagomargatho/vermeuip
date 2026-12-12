@@ -22,10 +22,10 @@ foreach ($perguntas as $pergunta => $resposta) {
 }
 
 pagina_topo([
-    'titulo' => 'Meu IP: veja qual é o seu IP agora | VerMeuIP',
-    'descricao' => 'Veja o seu IP na hora, com localização aproximada e provedor. Teste de velocidade com um clique, teste de portas, CGNAT, DNS e whois. Grátis, em português, sem anúncios.',
+    'titulo' => 'Meu IP: qual é o meu IP? Veja na hora, grátis e sem anúncios',
+    'descricao' => 'Seu IP aparece na hora, sem cadastro e sem anúncios: endereço IPv4 ou IPv6, cidade aproximada e provedor. Mais teste de velocidade, ping e portas com um clique.',
     'caminho' => '/',
-    'og_titulo' => 'Meu IP: veja qual é o seu IP agora',
+    'og_titulo' => 'Meu IP: qual é o meu IP? Veja na hora',
     'og_descricao' => 'Seu IP na hora e teste de velocidade com um clique. Também teste de portas, CGNAT, DNS e whois. Em português e sem anúncios.',
     'jsonld' => [[
         '@context' => 'https://schema.org',
@@ -56,7 +56,7 @@ pagina_topo([
     <div class="ip-address copiavel" id="ip" data-clarity-mask="true" tabindex="0" role="button" title="Clique para copiar"><?= $ctx['ip'] !== '' ? e($ctx['ip']) : '—' ?></div>
     <button class="btn-copiar" id="copiar" type="button">Copiar IP</button>
     <p class="muted" id="local" data-clarity-mask="true">Carregando localização…</p>
-    <p class="muted small" id="ptr-linha" data-clarity-mask="true" hidden>IP reverso: <span id="ptr" tabindex="0" role="button" title="Clique para copiar"></span></p>
+    <p class="muted small invisivel" id="ptr-linha" data-clarity-mask="true">IP reverso: <span id="ptr" tabindex="0" role="button" title="Clique para copiar"></span></p>
 
     <?php bloco_velocidade($ctx['engine']); ?>
 </section>
@@ -83,7 +83,7 @@ pagina_topo([
                 <?php endforeach; ?>
             </p>
             <p class="muted small">Se o seu provedor usa CGNAT ou há firewall, o resultado costuma ser "fechada ou filtrada".</p>
-            <div class="out" id="out-portas" aria-live="polite"></div>
+            <div class="out" id="out-portas" data-reserva="80" aria-live="polite"></div>
         </section>
 
         <section class="panel" id="painel-dns" role="tabpanel" aria-labelledby="aba-dns" hidden>
@@ -98,7 +98,7 @@ pagina_topo([
                 </select>
                 <button class="btn" type="submit">Consultar</button>
             </form>
-            <div class="out" id="out-dns" aria-live="polite"></div>
+            <div class="out" id="out-dns" data-reserva="280" aria-live="polite"></div>
         </section>
 
         <section class="panel" id="painel-whois" role="tabpanel" aria-labelledby="aba-whois" hidden>
@@ -108,7 +108,7 @@ pagina_topo([
                 <input name="dominio" placeholder="exemplo.com.br" aria-label="Domínio" autocapitalize="none" spellcheck="false">
                 <button class="btn" type="submit">Consultar</button>
             </form>
-            <div class="out" id="out-whois" aria-live="polite"></div>
+            <div class="out" id="out-whois" data-reserva="340" aria-live="polite"></div>
         </section>
     </div>
 

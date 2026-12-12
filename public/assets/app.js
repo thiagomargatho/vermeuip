@@ -56,7 +56,17 @@
     return String(v).trim().replace(/^[a-z][a-z0-9+.\-]*:\/\//i, '').split(/[\/?#]/)[0];
   }
 
+  /*
+   * Reserva a altura do resultado logo no clique (data-reserva, em px). O espaco abre
+   * junto com a acao da pessoa e o resultado chega sem empurrar o resto da pagina (CLS).
+   */
+  function reservar(painel, px) {
+    var alvo = Math.max(painel.offsetHeight, px || +painel.getAttribute('data-reserva') || 0);
+    if (alvo) painel.style.minHeight = alvo + 'px';
+  }
+
   async function executar(botao, painel, fn) {
+    reservar(painel);
     botao.disabled = true;
     try { await fn(); } catch (e) { mostrarErro(painel, e.message); }
     botao.disabled = false;
@@ -169,7 +179,7 @@
     var prov = g.isp ? g.isp + (g.asn ? ' (AS' + g.asn + ')' : '') : '';
     var texto = [partes, prov].filter(Boolean).join(' · ');
     $('#local').textContent = texto ? texto + ' · aproximado' : 'Localização indisponível';
-    if (g.ptr) { $('#ptr').textContent = g.ptr; $('#ptr-linha').hidden = false; }
+    if (g.ptr) { $('#ptr').textContent = g.ptr; $('#ptr-linha').classList.remove('invisivel'); }
   }).catch(function () { $('#local').textContent = 'Localização indisponível'; });
 
   /* ---- teste de portas ---- */
@@ -270,6 +280,7 @@
 
   window.vermeuip = window.vermeuip || {};
   window.vermeuip.mostrarErro = mostrarErro;
+  window.vermeuip.reservar = reservar;
   window.vermeuip.tabela = tabela;
   window.vermeuip.el = el;
 })();

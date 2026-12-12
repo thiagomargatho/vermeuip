@@ -33,7 +33,7 @@ pagina_topo([
                 <button type="button" class="chip" data-porta="<?= $p ?>"><?= $p ?></button>
             <?php endforeach; ?>
         </p>
-        <div class="out" id="out-portas" aria-live="polite"></div>
+        <div class="out" id="out-portas" data-reserva="80" aria-live="polite"></div>
     </section>
 
     <section class="texto">

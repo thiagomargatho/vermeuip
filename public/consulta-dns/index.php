@@ -31,7 +31,7 @@ pagina_topo([
             </select>
             <button class="btn" type="submit">Consultar</button>
         </form>
-        <div class="out" id="out-dns" aria-live="polite"></div>
+        <div class="out" id="out-dns" data-reserva="280" aria-live="polite"></div>
     </section>
 
     <section class="texto">

@@ -22,7 +22,7 @@ pagina_topo([
 
     <div class="velocidade" id="painel-ping">
         <button class="btn-speed" id="iniciar-ping" type="button">Testar ping</button>
-        <div class="out" id="out-ping" aria-live="polite"></div>
+        <div class="out" id="out-ping" data-reserva="320" aria-live="polite"></div>
     </div>
 
     <section class="texto">
